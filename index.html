@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Swabhimaan">
+<meta name="description" content="Operation Swabhimaan - Dhurandhar: The Revenge Edition • SSC CGL 2027 150-Assignment Branch Method War Planner">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<title>Operation Swabhimaan — SSC CGL 2027 War Planner</title>
+
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+/* ========== DHURANDHAR RED THEME (DARK & LIGHT) ========== */
+[data-theme="dark"] {
+  --bg: #0a0000;
+  --bg2: #1a0505;
+  --card: rgba(26, 5, 5, 0.94);
+  --card2: rgba(42, 10, 10, 0.96);
+  --input: rgba(30, 8, 8, 0.95);
+  --txt: #ffcccc;
+  --txt2: #cc8888;
+  --txt3: #8c5a5a;
+  --red: #dc143c;
+  --red2: #ff1744;
+  --red3: #b71c1c;
+  --grad: linear-gradient(135deg, #dc143c, #b71c1c);
+  --grad2: linear-gradient(135deg, #ff1744, #d50000);
+  --border: rgba(220, 20, 60, 0.32);
+  --border2: rgba(255, 23, 68, 0.65);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+  --green: #00e676;
+  --yellow: #ffab00;
+  --purple: #d500f9;
+}
+
+[data-theme="light"] {
+  --bg: #fff5f5;
+  --bg2: #ffffff;
+  --card: rgba(255, 255, 255, 0.96);
+  --card2: rgba(255, 240, 240, 0.96);
+  --input: rgba(255, 245, 245, 0.95);
+  --txt: #1a0000;
+  --txt2: #663333;
+  --txt3: #996666;
+  --red: #dc143c;
+  --red2: #ff1744;
+  --red3: #b71c1c;
+  --grad: linear-gradient(135deg, #dc143c, #b71c1c);
+  --grad2: linear-gradient(135deg, #ff1744, #d50000);
+  --border: rgba(220, 20, 60, 0.22);
+  --border2: rgba(220, 20, 60, 0.55);
+  --shadow: 0 8px 32px rgba(220, 20, 60, 0.12);
+  --green: #00c853;
+  --yellow: #ff8f00;
+  --purple: #aa00ff;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  line-height: 1.45;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 72px;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse at 18% 15%, rgba(220, 20, 60, 0.16), transparent 50%),
+    radial-gradient(ellipse at 85% 82%, rgba(183, 28, 28, 0.12), transparent 50%);
+  background-attachment: fixed;
+}
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(220, 20, 60, 0.05), transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 23, 68, 0.03), transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ========== HEADER ========== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 3px solid var(--red);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo h1 {
+  font-size: 1.15rem;
+  font-weight: 900;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.15;
+}
+.logo .sub {
+  font-size: 0.66rem;
+  color: var(--txt3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+.hdr-right { display: flex; align-items: center; gap: 10px; }
+.overall-pill {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--input);
+  border: 1.5px solid var(--border2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--red2);
+  white-space: nowrap;
+}
+
+/* ========== THEME TOGGLE ========== */
+.theme-btn {
+  width: 56px; height: 28px;
+  border-radius: 14px;
+  background: var(--input);
+  border: 2px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.theme-btn::before, .theme-btn::after {
+  position: absolute; top: 50%; transform: translateY(-50%); font-size: 12px;
+}
+.theme-btn::before { content: '🌙'; left: 5px; }
+.theme-btn::after { content: '☀️'; right: 5px; }
+.theme-btn .dot {
+  position: absolute; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--grad2); top: 2px; transition: left 0.2s ease;
+}
+[data-theme="dark"] .theme-btn .dot { left: 2px; }
+[data-theme="light"] .theme-btn .dot { left: 30px; }
+
+.wrap { max-width: 1260px; margin: 0 auto; padding: 12px; }
+
+/* ========== TOOLBAR ========== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--txt);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.btn:active { transform: scale(0.96); }
+.btn:hover { border-color: var(--border2); }
+.btn-red { background: var(--grad2); border-color: transparent; color: #fff; }
+.btn-green { background: linear-gradient(135deg, #00e676, #00c853); border-color: transparent; color: #000; }
+.btn-yellow { background: linear-gradient(135deg, #ffab00, #ff8f00); border-color: transparent; color: #000; }
+.btn-sm { padding: 5px 9px; font-size: 0.68rem; }
+
+/* ========== COUNTDOWN TIMERS ========== */
+.timers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.timer {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.timer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad2);
+}
+.timer.gold::before { background: linear-gradient(90deg, #ffab00, #ff8f00); }
+.timer-t { font-weight: 800; font-size: 0.78rem; color: var(--txt2); text-transform: uppercase; margin-bottom: 8px; }
+.timer-d { display: flex; gap: 6px; justify-content: center; }
+.timer-box { background: var(--input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; min-width: 48px; }
+.timer-n {
+  font-size: 1.3rem; font-weight: 900; background: var(--grad2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.timer.gold .timer-n {
+  background: linear-gradient(90deg, #ffab00, #ff6666);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.timer-l { font-size: 0.55rem; color: var(--txt3); text-transform: uppercase; font-weight: 700; margin-top: 2px; }
+
+/* ========== TABS ========== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--txt2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.tab.on {
+  background: var(--grad2);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(220, 20, 60, 0.45);
+}
+.panel { display: none; }
+.panel.on { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== ACTIVE ASSIGNMENT FOCUS CARD ========== */
+.today-card {
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.18), var(--card));
+  border: 2px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.today-top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.today-title { font-size: 0.95rem; font-weight: 900; text-transform: uppercase; color: var(--red2); }
+.today-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.t-slot {
+  background: var(--input); border: 1.5px solid var(--border); border-radius: 9px;
+  padding: 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+}
+.t-slot.done-slot { border-color: var(--green); background: rgba(0, 230, 118, 0.08); }
+.t-slot-hd { font-size: 0.65rem; font-weight: 900; color: var(--red2); text-transform: uppercase; letter-spacing: 0.5px; }
+.t-slot-txt { font-size: 0.76rem; color: var(--txt); font-weight: 600; line-height: 1.35; }
+
+/* ========== FILTERS ========== */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 10px;
+  background: var(--card); border: 2px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+}
+select, .search-in {
+  flex: 1 1 160px; padding: 8px 10px; border-radius: 6px;
+  border: 2px solid var(--border); background: var(--input); color: var(--txt);
+  font-size: 0.78rem; font-weight: 700; outline: none;
+}
+select { text-transform: uppercase; cursor: pointer; }
+.search-in:focus, select:focus { border-color: var(--red2); }
+
+/* ========== SUBJECT SUB-TABS ========== */
+.subj-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.subj-pill {
+  flex: 1 1 130px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--txt2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.subj-pill.on {
+  background: var(--grad2);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(220, 20, 60, 0.38);
+}
+.subj-pill .cnt {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========== MODULE / PHASE HEADER ========== */
+.phase-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 16px; margin: 16px 0 10px; border-radius: 10px;
+  font-weight: 900; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.8px;
+}
+.phase-hd.m1, .phase-hd.m2 { background: linear-gradient(135deg, rgba(220, 20, 60, 0.22), rgba(183, 28, 28, 0.08)); border: 2.5px solid rgba(220, 20, 60, 0.55); color: var(--red2); }
+.phase-hd.m3, .phase-hd.m4 { background: linear-gradient(135deg, rgba(255, 171, 0, 0.2), rgba(255, 143, 0, 0.08)); border: 2.5px solid rgba(255, 171, 0, 0.55); color: var(--yellow); }
+.phase-hd.m5 { background: linear-gradient(135deg, rgba(255, 23, 68, 0.28), rgba(255, 171, 0, 0.16)); border: 2.5px solid var(--red2); color: #ff5252; }
+.phase-hd .sub { font-size: 0.68rem; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+
+/* ========== CYCLE CARD ========== */
+.month { background: var(--card); border: 2px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+.month:hover { border-color: var(--border2); }
+.month-hd {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 12px 14px; cursor: pointer; -webkit-user-select: none; user-select: none;
+  border-bottom: 1px solid var(--border);
+}
+.month-hd:active { background: var(--card2); }
+.month-l { display: flex; align-items: center; gap: 8px; }
+.month-nm { font-weight: 900; font-size: 0.9rem; text-transform: uppercase; }
+.month-sub { font-size: 0.7rem; color: var(--txt3); font-weight: 600; }
+.month-r { display: flex; align-items: center; gap: 8px; }
+
+.badge { padding: 4px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+.badge-red { background: var(--grad); color: #fff; }
+.badge-green { background: linear-gradient(135deg, #00e676, #00c853); color: #000; }
+.badge-yellow { background: linear-gradient(135deg, #ffab00, #ff8f00); color: #000; }
+.badge-purple { background: var(--grad2); color: #fff; }
+
+.phase-tag { padding: 3px 7px; border-radius: 5px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; display: inline-block; margin-top: 3px; }
+.pt-B1 { background: rgba(220, 20, 60, 0.25); color: #ff6b81; border: 1px solid var(--red); }
+.pt-B2 { background: rgba(255, 171, 0, 0.22); color: var(--yellow); border: 1px solid var(--yellow); }
+.pt-B3 { background: rgba(213, 0, 249, 0.2); color: #ea80fc; border: 1px solid #d500f9; }
+.pt-MOCK { background: var(--grad2); color: #fff; }
+.pt-M5 { background: linear-gradient(135deg, #ff1744, #ffab00); color: #000; }
+
+/* ========== ASSIGNMENT TABLE ========== */
+.month-body { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.month-body.hide { display: none; }
+table { width: 100%; border-collapse: collapse; min-width: 960px; }
+th {
+  padding: 8px; background: var(--input); font-size: 0.68rem; font-weight: 900; text-align: left;
+  color: var(--red2); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+  border-bottom: 1.5px solid var(--border);
+}
+td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr.day-done-row td { background: rgba(0, 230, 118, 0.05); }
+tr:hover td { background: var(--card2); }
+
+.wk { font-weight: 900; color: var(--red2); text-transform: uppercase; font-size: 0.82rem; white-space: nowrap; width: 92px; }
+.wk-sub { display: block; font-size: 0.6rem; color: var(--txt3); font-weight: 700; margin-top: 2px; }
+
+.topic-in {
+  width: 100%; padding: 7px 8px; border-radius: 6px; border: 1.5px solid var(--border);
+  background: var(--input); color: var(--txt); font-size: 0.76rem; font-weight: 600;
+  resize: vertical; min-height: 52px; font-family: inherit; line-height: 1.35;
+}
+.topic-in:focus { border-color: var(--red2); outline: none; }
+
+/* ========== ICON CHECKBOXES ========== */
+.cbs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+.cb {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 4px 6px; border-radius: 5px; border: 1.5px solid var(--border);
+  background: var(--input); cursor: pointer; font-size: 0.78rem; min-width: 38px;
+  transition: all 0.14s ease; -webkit-user-select: none; user-select: none;
+}
+.cb:active { transform: scale(0.92); }
+.cb.on { background: rgba(0, 230, 118, 0.16); border-color: var(--green); color: var(--green); }
+.cb span { font-size: 0.48rem; font-weight: 800; color: var(--txt3); text-transform: uppercase; }
+.cb.on span { color: var(--green); }
+
+/* ========== SUBJECT TOPIC CHECKLIST GRID ========== */
+.r-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 10px; }
+.r-card { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 11px; }
+.r-card.done { border-color: var(--green); background: rgba(0, 230, 118, 0.06); }
+.r-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+.r-name { font-size: 0.84rem; font-weight: 800; margin-bottom: 3px; line-height: 1.3; }
+
+/* ========== MOCK BATTLE LOG ========== */
+.mock-wrap { display: grid; grid-template-columns: 330px 1fr; gap: 12px; }
+.mock-form, .mock-list { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 16px; }
+.mock-form h3, .mock-list h3 {
+  font-size: 0.95rem; font-weight: 900; text-transform: uppercase; background: var(--grad2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px;
+}
+.field { margin-bottom: 11px; }
+.field label { display: block; font-size: 0.72rem; font-weight: 800; color: var(--txt2); text-transform: uppercase; margin-bottom: 5px; }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 8px 10px; border-radius: 6px; border: 2px solid var(--border);
+  background: var(--input); color: var(--txt); font-family: inherit; font-size: 0.82rem;
+}
+.field input:focus, .field textarea:focus { border-color: var(--red2); outline: none; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.perc-box {
+  text-align: center; padding: 14px; margin: 12px 0; border: 2.5px dashed var(--red); border-radius: 10px;
+  font-size: 1.9rem; font-weight: 900; background: var(--grad2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.mock-tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 520px; }
+.mock-tbl th { padding: 8px; background: var(--input); color: var(--red2); font-size: 0.68rem; }
+.mock-tbl td { padding: 8px; border-bottom: 1px solid var(--border); }
+
+/* ========== INTEL GRAPHS & TIMER ========== */
+.intel-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ikpi { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+.ikpi-l { font-size: 0.65rem; font-weight: 800; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.6px; }
+.ikpi-v { font-size: 1.45rem; font-weight: 900; color: var(--red2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chart-card { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 16px; }
+.chart-card.full { grid-column: 1 / -1; }
+.chart-card h3 {
+  font-size: 0.88rem; font-weight: 900; color: var(--red2); text-transform: uppercase;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.chart-card canvas { width: 100%; height: 220px; display: block; }
+.pomo-big { font-size: 3rem; font-weight: 900; text-align: center; color: var(--red2); font-variant-numeric: tabular-nums; margin: 10px 0; }
+
+/* ========== MODALS, TOAST, INSTALL BAR ========== */
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg.open { display: flex; }
+.modal-box { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: var(--bg2); border: 2px solid var(--red); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.modal-box h3 { font-size: 0.95rem; font-weight: 900; color: var(--red2); text-transform: uppercase; margin-bottom: 10px; }
+.code-pre { background: #050000; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.72rem; color: #ff99aa; overflow-x: auto; white-space: pre; margin: 8px 0; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--card); border: 2px solid var(--red2); padding: 10px 18px; border-radius: 8px;
+  font-size: 0.78rem; font-weight: 800; text-transform: uppercase; z-index: 9999; white-space: nowrap; box-shadow: var(--shadow);
+}
+.install-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 3px solid var(--red); padding: 12px 16px; z-index: 998; align-items: center; gap: 10px;
+}
+.install-bar.show { display: flex; }
+.install-bar p { flex: 1; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .today-grid { grid-template-columns: 1fr 1fr; }
+  .chart-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .timers { grid-template-columns: 1fr; }
+  .mock-wrap { grid-template-columns: 1fr; }
+  .today-grid { grid-template-columns: 1fr; }
+  .intel-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btn { padding: 7px 10px; font-size: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 512 512" style="flex-shrink:0;" aria-hidden="true">
+      <rect width="512" height="512" rx="108" fill="#120204" stroke="#dc143c" stroke-width="18"/>
+      <path d="M256 54 L424 122 V246 C424 352 350 426 256 460 C162 426 88 352 88 246 V122 Z" fill="#dc143c" stroke="#ffab00" stroke-width="16"/>
+      <path d="M256 88 L392 142 V244 C392 328 332 390 256 420 C180 390 120 328 120 244 V142 Z" fill="#120204"/>
+      <text x="256" y="242" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="86" fill="#ffffff">SSC</text>
+      <text x="256" y="318" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="76" fill="#ffab00">CGL</text>
+    </svg>
+    <div>
+      <h1>Operation Swabhimaan</h1>
+      <div class="sub">Dhurandhar Edition • SSC CGL 2027 • Zero-Fatigue Assignment System (A1–A150)</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span class="overall-pill" id="overallPill">0% • 0/150 Done</span>
+    <div class="theme-btn" id="themeToggle" title="Toggle Dark/Light Theme"><div class="dot"></div></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <button class="btn btn-red" id="btnBackup" type="button">💾 Backup</button>
+    <button class="btn btn-green" id="btnRestore" type="button">📂 Restore</button>
+    <button class="btn btn-yellow" id="btnPwaInfo" type="button">🚀 ChromeOS / GitHub PWA</button>
+    <button class="btn" id="btnResetAsk" type="button">⚠️ Reset</button>
+    <input type="file" id="impFile" accept=".json" hidden>
+  </div>
+
+  <!-- DUAL COUNTDOWN TIMERS -->
+  <div class="timers">
+    <div class="timer">
+      <div class="timer-t">🔥 Tier-1 War (Sep 27)</div>
+      <div class="timer-d">
+        <div class="timer-box"><div class="timer-n" id="t1d">000</div><div class="timer-l">Days</div></div>
+        <div class="timer-box"><div class="timer-n" id="t1h">00</div><div class="timer-l">Hrs</div></div>
+        <div class="timer-box"><div class="timer-n" id="t1m">00</div><div class="timer-l">Min</div></div>
+        <div class="timer-box"><div class="timer-n" id="t1s">00</div><div class="timer-l">Sec</div></div>
+      </div>
+    </div>
+    <div class="timer gold">
+      <div class="timer-t">⚔️ Tier-2 Final (Jan 28)</div>
+      <div class="timer-d">
+        <div class="timer-box"><div class="timer-n" id="t2d">000</div><div class="timer-l">Days</div></div>
+        <div class="timer-box"><div class="timer-n" id="t2h">00</div><div class="timer-l">Hrs</div></div>
+        <div class="timer-box"><div class="timer-n" id="t2m">00</div><div class="timer-l">Min</div></div>
+        <div class="timer-box"><div class="timer-n" id="t2s">00</div><div class="timer-l">Sec</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="tabs" id="mainTabs">
+    <div class="tab on" data-panel="s">🗓️ Assignments (A1–A150)</div>
+    <div class="tab" data-panel="r">📚 Subject Mastery</div>
+    <div class="tab" data-panel="m">📋 Battle Log</div>
+    <div class="tab" data-panel="d">📊 Graphs & Timer</div>
+  </div>
+
+  <!-- TAB 1: ASSIGNMENT WAR ROOM (A1–A150) -->
+  <div id="s" class="panel on">
+    <!-- Active Assignment Focus Card -->
+    <div class="today-card">
+      <div class="today-top">
+        <div>
+          <div class="today-title" id="todayHeading">🎯 ACTIVE ASSIGNMENT — A1 (CYCLE 1 • B1)</div>
+          <div style="font-size:0.72rem; color:var(--txt2);" id="todaySub"></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-sm" id="btnPrevA" type="button">◀ Prev</button>
+          <select id="jumpASelect" style="flex:0 0 auto; padding:5px 8px; font-size:0.72rem;"></select>
+          <button class="btn btn-sm" id="btnNextA" type="button">Next ▶</button>
+          <button class="btn btn-sm btn-red" id="btnNextPending" type="button">⚡ Next Pending</button>
+          <button class="btn btn-sm btn-green" id="btnDoneA" type="button">✅ Complete A1</button>
+        </div>
+      </div>
+      <div class="today-grid" id="todayGrid"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="fMonth">
+        <option value="a">All 5 Modules (A1–A150)</option>
+        <option value="1">Module 1: Foundation (A1–A30)</option>
+        <option value="2">Module 2: Advance Math (A31–A60)</option>
+        <option value="3">Module 3: Arithmetic & Non-Verbal (A61–A90)</option>
+        <option value="4">Module 4: Syllabus Lock (A91–A120)</option>
+        <option value="5">Module 5: Dynamic CA & Mocks (A121–A150)</option>
+      </select>
+      <select id="fPhase">
+        <option value="a">All Branch Phases</option>
+        <option value="B1">B1: Active Revision (1–4)</option>
+        <option value="B2">B2: PYQ & Mind Maps (5–7)</option>
+        <option value="B3">B3: Sectional Practice (8–9)</option>
+        <option value="MOCK">Full Mock & Buffer (10 / M5)</option>
+        <option value="M5">Module 5 Revision Blocks</option>
+      </select>
+      <input type="text" id="fSearch" class="search-in" placeholder="🔍 Search A12, Geometry, Ch. 30, ISRO, Chemistry...">
+    </div>
+
+    <div id="scheduleList"></div>
+  </div>
+
+  <!-- TAB 2: ALL-SUBJECT TOPIC CHECKLISTS -->
+  <div id="r" class="panel">
+    <div class="subj-pills" id="subjPills"></div>
+    <div class="filters">
+      <select id="tCycleFilter">
+        <option value="a">All Cycles (C1–C15)</option>
+      </select>
+      <select id="tStatusFilter">
+        <option value="a">All Status</option>
+        <option value="pending">Pending Only</option>
+        <option value="done">Mastered (✅ Done)</option>
+      </select>
+      <input type="text" id="tSearch" class="search-in" placeholder="🔍 Search topic or chapter across selected subject...">
+    </div>
+    <div class="r-grid" id="topicGrid"></div>
+  </div>
+
+  <!-- TAB 3: BATTLE LOG (MOCKS) -->
+  <div id="m" class="panel">
+    <div class="mock-wrap">
+      <div class="mock-form">
+        <h3>➕ Log Battle</h3>
+        <div class="field"><label>Date</label><input type="date" id="mDate"></div>
+        <div class="field">
+          <label>Arena</label>
+          <div style="display:flex; gap:6px;">
+            <select id="mPlat"></select>
+            <button class="btn btn-sm" id="btnAddPlat" type="button" title="Add custom platform">➕</button>
+          </div>
+          <div id="newPlatRow" style="display:none; margin-top:6px; gap:6px;">
+            <input type="text" id="newPlatIn" placeholder="Platform name (e.g. Adda247)">
+            <button class="btn btn-sm btn-red" id="btnSavePlat" type="button">Add</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select id="mType">
+            <option>Full Mock (T1)</option>
+            <option>Full Mock (T2)</option>
+            <option>Maths Sectional</option>
+            <option>Reasoning Sectional</option>
+            <option>English Sectional</option>
+            <option>GK / CA Sectional</option>
+          </select>
+        </div>
+        <div class="row3">
+          <div class="field"><label>Score</label><input type="number" id="mSc" step="0.5" placeholder="0"></div>
+          <div class="field"><label>Rank</label><input type="number" id="mRk" placeholder="0"></div>
+          <div class="field"><label>Total</label><input type="number" id="mTt" placeholder="0"></div>
+        </div>
+        <div class="field"><label>Mistake Diary / Notes</label><textarea id="mNt" rows="2" placeholder="Silly errors, time traps, weak formulas..."></textarea></div>
+        <div class="perc-box" id="mPerc">0.00%</div>
+        <button class="btn btn-red" id="btnSaveMock" style="width:100%;justify-content:center;padding:11px" type="button">💾 Save Battle</button>
+      </div>
+
+      <div class="mock-list">
+        <h3>📋 Battle History</h3>
+        <div style="overflow-x:auto">
+          <table class="mock-tbl">
+            <thead>
+              <tr><th>Date</th><th>Arena</th><th>Type</th><th>Score</th><th>%ile</th><th>Notes</th><th></th></tr>
+            </thead>
+            <tbody id="mBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: GRAPHS & STUDY TIMER -->
+  <div id="d" class="panel">
+    <div class="intel-kpis">
+      <div class="ikpi"><div class="ikpi-l">Assignments Cleared</div><div class="ikpi-v" style="color:var(--yellow);" id="ikAssign">0 / 150</div></div>
+      <div class="ikpi"><div class="ikpi-l">Assignment Tasks %</div><div class="ikpi-v" id="ikOverall">0%</div></div>
+      <div class="ikpi"><div class="ikpi-l">All Topics Mastered</div><div class="ikpi-v" style="color:var(--green);" id="ikTopics">0 / 0</div></div>
+      <div class="ikpi"><div class="ikpi-l">Avg Mock %ile</div><div class="ikpi-v" id="ikMock">--%</div></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-card full">
+        <h3>🔥 15-Cycle Assault Progress (A1–A150)</h3>
+        <canvas id="cCycles"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📚 Subject Topic Mastery (All Chapters)</h3>
+        <canvas id="cTopicMastery"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🎯 Assignment Slot Completion (150 Units)</h3>
+        <canvas id="cSubjects"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📉 Mock Percentile Trend</h3>
+        <canvas id="cTrend"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🏟️ Arena Performance</h3>
+        <canvas id="cPlat"></canvas>
+      </div>
+      <div class="chart-card full">
+        <h3>⏱️ Tactical Study Timer (52-17 Math/Reas • 25-5 Eng/GK)</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:8px;">
+          <button class="btn btn-sm btn-red" data-pomo="52" type="button">52m Math/Reas</button>
+          <button class="btn btn-sm" data-pomo="25" type="button">25m Eng/GK</button>
+          <button class="btn btn-sm" data-pomo="60" type="button">60m Full Mock</button>
+          <button class="btn btn-sm" data-pomo="17" type="button">17m Break</button>
+          <button class="btn btn-sm" data-pomo="5" type="button">5m Break</button>
+        </div>
+        <div class="pomo-big" id="pomoDisplay">52:00</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-red" id="pomoStart" type="button">▶ Start</button>
+          <button class="btn" id="pomoPause" type="button">⏸ Pause</button>
+          <button class="btn" id="pomoReset" type="button">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div class="install-bar" id="installBar">
+  <p>📱 Install Operation Swabhimaan App</p>
+  <button class="btn btn-red" id="btnDoInstall" type="button">Install</button>
+  <button class="btn" id="btnDismissInstall" type="button">✕</button>
+</div>
+
+<!-- MODAL: CHROMEOS / GITHUB PWA SETUP -->
+<div class="modal-bg" id="pwaModal">
+  <div class="modal-box">
+    <h3>🚀 ChromeOS Flex & GitHub Pages PWA Setup</h3>
+    <p style="font-size:0.78rem; color:var(--txt2); margin-bottom:8px;">
+      Upload all files from <b>operation-swabhimaan-pwa.zip</b> (<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>logo.svg</code>, <code>favicon.png</code>, <code>icon-192.png</code>, <code>icon-512.png</code>) to your GitHub repo root and enable <b>Settings → Pages → Branch: main</b>.
+    </p>
+    <p style="font-size:0.78rem; color:var(--txt); margin-bottom:10px;">
+      <b>ChromeOS Flex Install:</b> Open your GitHub Pages link in Chrome → click the <b>Install icon</b> in the address bar → pin the SSC CGL shield to your Shelf for offline standalone use!
+    </p>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn btn-sm btn-red" id="closePwaModal" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRM RESET -->
+<div class="modal-bg" id="resetModal">
+  <div class="modal-box" style="max-width:400px;">
+    <h3>⚠️ Reset Operation Swabhimaan?</h3>
+    <p style="font-size:0.8rem; color:var(--txt2); margin-bottom:14px;">
+      This clears all Assignment checks (A1–A150), Subject Mastery topic checks, custom edits, and Battle Log mocks. Take a 💾 Backup first if needed.
+    </p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-sm" id="cancelResetBtn" type="button">Cancel</button>
+      <button class="btn btn-sm btn-red" id="confirmResetBtn" type="button">Yes, Reset All</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ========== 1. INLINE PWA MANIFEST & SERVICE WORKER ========== */
+(function initPWA() {
+  try {
+    const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230a0000'/%3E%3Cpath d='M256 48L434 128v128c0 112-76 188-178 216C154 444 78 368 78 256V128L256 48z' fill='%23dc143c' stroke='%23ff1744' stroke-width='16'/%3E%3C/svg%3E";
+    const man = { name: "Operation Swabhimaan", short_name: "Swabhimaan", start_url: "./", display: "standalone", background_color: "#0a0000", theme_color: "#1a0000", icons: [{ src: icon, sizes: "512x512", type: "image/svg+xml" }] };
+    // manifest.json linked statically in <head> for ChromeOS Flex & GitHub Pages
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  } catch (e) {}
+})();
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBar').classList.add('show');
+});
+
+/* ========== 2. EXACT PDF 150-ASSIGNMENT ROADMAP (A1–A150) ========== */
+const MODULE_META = {
+  1: { ico: "🔥", title: "MODULE 1: BALANCED HIGH-YIELD FOUNDATION", sub: "Cycles 1–3 • Assignments A1–A30 • Split Mega-Topics + Analytical Reasoning (Ch. 30–34)" },
+  2: { ico: "⚔️", title: "MODULE 2: ADVANCE MATH LOCK & CORE SCORING ZONE", sub: "Cycles 4–6 • Assignments A31–A60 • Algebra, Mensuration, Coordinate + Core Verbal Reasoning" },
+  3: { ico: "⚡", title: "MODULE 3: ARITHMETIC FLOW, NON-VERBAL SPEED & SCIENCE", sub: "Cycles 7–9 • Assignments A61–A90 • Grammar Complete in C7 + Non-Verbal Reasoning" },
+  4: { ico: "🛡️", title: "MODULE 4: SMOOTH SYLLABUS LOCK & TIER-2 REASONING", sub: "Cycles 10–12 • Assignments A91–A120 • 100% Arithmetic, 3-Part Chemistry & All 45 Reasoning Locked" },
+  5: { ico: "👑", title: "MODULE 5: EXAM-CLOSE DYNAMIC CA & FULL MOCK REVISION", sub: "Cycles 13–15 • Assignments A121–A150 • Alternate-Unit Full Tier-1 Mocks + Dynamic CA" }
+};
+
+const CYCLES_DATA = [
+  { c:1, m:1, b1:[
+    ["Geometry Pt. 1 (1/3): Lines & Angles — Notes + Book Qs","Ch. 30 Statement & Assumptions (1/2.5)","Tense (1/2.5) + RC Practice","Static+CA: Sports"],
+    ["Geometry Pt. 1 (2/3): Triangles & Congruence — Book Qs","Ch. 30 & Ch. 31 Statement & Conclusion (2/2.5)","Tense (2/2.5) + RC Practice","Polity: New Criminal Laws (BNS, BNSS, BSA), President & VP"],
+    ["Geometry Pt. 1 (3/3): Triangle Centres & Similarity","Ch. 31 Wrap (0.5) + Ch. 17 Dictionary Order (0.5)","Tense Wrap (0.5) + Conditionals (0.5)","Geo: Minerals"],
+    ["Simplification — BODMAS & Book Speed Qs","Ch. 25 Address Matching + Verbal Quick Review","Conditionals (0.5) + Question Tags (0.5)","Eco: Five Year Plans & Industrial Policy"]
+  ], b3:"RC + Mixed Speed Drills" },
+  { c:2, m:1, b1:[
+    ["Geometry Pt. 2 (1/2.5): Circles Theorems & Tangents","Ch. 32 Course of Action (1/2.5)","Subject-Verb Agreement (1/2) + PQRS","Static+CA: Govt. Schemes"],
+    ["Geometry Pt. 2 (2/2.5): Quadrilaterals & Cyclic","Ch. 33 Statement & Argument (2/2.5)","Subject-Verb Agreement (2/2) + PQRS","Polity: Parliament, Emergency & Amendments"],
+    ["Geometry Pt. 2: Polygons (0.5) + Ratio Intro (0.5)","Ch. 34 Cause & Effect (0.5) + Ch. 14 Math Ops (0.5)","Nouns (1/2) + PQRS Practice","Geo: Soil & Agriculture"],
+    ["Ratio & Proportion (1.5/1.5) — Book Qs","Ch. 14 Mathematical Operations (1.5/1.5)","Nouns (2/2) + PQRS Practice","Hist: British Admin & Eco. Policy, Tribal/Peasant"]
+  ], b3:"PQRS + Sectional Speed Drills" },
+  { c:3, m:1, wrap:true, b1:[
+    ["Trigonometry (1/3): Identities & Ratios","Ch. 05 Coding-Decoding (1/2.5): Letter/Number","Verbs Basic (1/2.5) + Cloze Test","Static+CA: Awards & Honours"],
+    ["Trigonometry (2/3): Value Putting & Max/Min","Ch. 05 Coding-Decoding (2/2.5): Mixed Coding","Verbs Non-Finite (2/2.5) + Cloze Test","Polity: Supreme Court & HC, Constitutional Bodies"],
+    ["Trigonometry (3/3): Advanced Book Qs","Ch. 05 Wrap (0.5) + Ch. 18 Alphabet Test (0.5)","Verbs Wrap (0.5) + Modals (0.5)","Geo: Demographics"],
+    ["Height & Distance — Ratios & Book Qs","Ch. 18 Alphabet Test (1.5/1.5) — Positions/Pairs","Modals Wrap (0.5) + Cloze Test","Hist: Freedom Struggle Pt. 1 (1857–1919)"]
+  ], b3:"Cloze Test + Module 1 Lock" },
+  { c:4, m:2, b1:[
+    ["Algebra (1/3): Basic Identities & x+1/x","Ch. 03 Analogy Test (1/2): Number/Letter","Voice Active/Passive (1/2)","Static+CA: Science & Tech / ISRO"],
+    ["Algebra (2/3): Cubic Identities & Symmetry","Ch. 03 Analogy Test (2/2): Word/Set Analogy","Voice Active/Passive (2/2) + PYQs","Hist: Freedom Struggle Pt. 2 (1919–1947) & Post-Indep."],
+    ["Algebra (3/3): Value Putting & Tough Book Qs","Ch. 04 Classification (1/2): Odd One Out","Direct & Indirect Speech (1/2)","Geo: Rivers & World Map"],
+    ["Surds & Indices — Rationalization Qs","Ch. 04 Classification (2/2): Word/Pair Sets","Direct & Indirect Speech (2/2) + PYQs","Eco: BOP, Poverty & Int. Trade"]
+  ], b3:"Voice/Narration PYQs + Sectionals" },
+  { c:5, m:2, b1:[
+    ["Mensuration-2D (1/2.5): Triangles & Quads","Ch. 09 Series (1/2): Number Series","Pronouns (1/2) + Error Detection","Static: Festivals, Fairs, Musical Instruments & Gharanas"],
+    ["Mensuration-2D (2/2.5): Circles & Sectors","Ch. 09 Series (2/2): Letter/Repeated Series","Pronouns (2/2) + Error Detection","Hist: Delhi Sultanate, Mughal & Sur Dynasty"],
+    ["Mensuration-2D Wrap (0.5) + Coord. Geo (0.5)","Ch. 10 Missing Number (1/2): Grid/Matrix","Articles (1/1.5) + Error Detection","Polity: Local Govt., Salient Features, Fundamental Rights"],
+    ["Coordinate Geometry (1.5/1.5): Slope & Line Eq.","Ch. 10 Missing Number (2/2): Diagram Sets","Articles Wrap (0.5) + Error Detection","Env: Basics of Environment (AQI, Pollutants)"]
+  ], b3:"Error Detection + Sectionals" },
+  { c:6, m:2, wrap:true, b1:[
+    ["Mensuration-3D (1/3): Cube, Cuboid, Cylinder","Ch. 16 Syllogism (1/2.5): Standard/Either-Or","Adjectives (1/2) + Sentence Improvement","Static: Int. & National Organisations"],
+    ["Mensuration-3D (2/3): Cone, Sphere, Frustum","Ch. 16 Syllogism (2/2.5): Possibility Cases","Adjectives (2/2) + Sentence Improvement","Geo: Earth's Interior, Plate Tectonics & Atmosphere"],
+    ["Mensuration-3D (3/3): Prism, Pyramid, Recasting","Ch. 16 Wrap (0.5) + Ch. 15 Venn Diagram (0.5)","Adverbs (1/2) + Sentence Improvement","Hist: Advent of Europeans & Social Reforms"],
+    ["Average — Deviation & Book Qs","Ch. 15 Venn Diagram (1.5/1.5): Logical/Data","Adverbs (2/2) + Sentence Improvement","Phy: Units & Dim., Force & Motion, Work/Energy"]
+  ], b3:"Sentence Improvement + Module 2 Lock" },
+  { c:7, m:3, b1:[
+    ["Percentage (1/2): Fractions & Successive","Ch. 01 Direction Test: Shadow & Turns","Prepositions (1/2.5) + Fill in the Blanks","Static: Temples & Monuments, Books & Authors"],
+    ["Percentage (2/2): Election, Venn & Book Qs","Ch. 06 Blood Relation (1/1.5): Tree & Pointing","Prepositions (2/2.5) + Fixed Prepositions","Hist: Indus Valley, Prehistoric & Vedic Period"],
+    ["Data Interpretation (1/2): Bar, Pie & Table","Ch. 06 Coded (0.5) + Ch. 12 Ranking (0.5)","Prepositions Wrap (0.5) + Conjunctions (0.5)","Eco: Demand & Supply, Basics of Economy"],
+    ["Data Interpretation (2/2): Line & Mixed DI","Ch. 12 Ranking & Ch. 13 Order Sequence (1.5/1.5)","Conjunctions [GRAMMAR COMPLETE!]","Bio: Ecosystem, Diseases & Micronutrients"]
+  ], b3:"Fill in the Blanks + Full Grammar Drill" },
+  { c:8, m:3, b1:[
+    ["Number System (1/3): Divisibility & Unit Digit","Ch. 02 Dice: Standard & Open Dice","Complete Grammar Rev Pt.1 + 2 RC & 2 Cloze","Static: Classical & Folk Dances"],
+    ["Number System (2/3): Remainder & Trailing Zeros","Ch. 26 Cube and Cuboid: Painted Cuts","Complete Grammar Rev Pt.2 + 2 RC & 2 Cloze","Hist: Mahajanapadas, Mauryas, Buddhism/Jainism"],
+    ["Number System (3/3): HCF, LCM & Book Qs","Ch. 40 Mirror & Water Image","Complete Grammar Rev Pt.3 + 2 RC & 2 Cloze","Geo: Solar System, Transport & Himalayas"],
+    ["Statistics: Mean, Median, Mode, Variance","Ch. 41 Paper Cutting & Folding","Complete Grammar Rev Pt.4 + 2 RC & 2 Cloze","Eco: Money & Banking, Monetary Policy"]
+  ], b3:"2 RC & 2 Cloze + Non-Verbal Speed" },
+  { c:9, m:3, wrap:true, b1:[
+    ["Profit & Loss (1/2.5): CP/SP & Dishonest Dealer","Ch. 35 Counting of Figures (1/1.5)","Voice & Narration Speed Drills + High PQRS","Polity: PM & COM, DPSP & FD, State Legislature"],
+    ["Profit & Loss (2/2.5): Multi-Transaction Qs","Ch. 35 Wrap (0.5) + Ch. 36 Fig. Analogy (0.5)","Voice & Narration Speed Drills + High PQRS","Hist: Gupta, Sangam & Early Medieval"],
+    ["Profit & Loss Wrap (0.5) + Discount (0.5)","Ch. 37 Fig. Series & Ch. 38 Fig. Classification","Voice & Narration Speed Drills + High PQRS","Geo: Northern Plains & Islands, Forests, Rocks, Dams/Lakes"],
+    ["Discount (1.5/1.5): Successive & MP/CP Ratio","Ch. 39 Fig. Completion & Ch. 42 Embedded Figs","High-Level PQRS + Error Revision","Bio: Cells & Human Systems"]
+  ], b3:"High-Level PQRS + Module 3 Lock" },
+  { c:10, m:4, b1:[
+    ["Time & Work (1/2.5): LCM & Alternate Units","Ch. 11 Seating Arrangement (1/1.5)","Full English Sectional Mock 1 + Weak Rules","Polity: Preamble, UT & Citizenship, Making/Acts/Sources"],
+    ["Time & Work (2/2.5): MDH & Wages","Ch. 11 Wrap (0.5) + Ch. 24 Puzzle Test (0.5)","Full English Sectional Mock 2 + Weak Rules","Hist: Vijayanagara, Bhakti/Sufi & Maratha"],
+    ["Time & Work Wrap (0.5) + Pipes & Cistern (0.5)","Ch. 24 Puzzle Test (1.5/1.5): Floor/Box","Full English Sectional Mock 3 + RC/Cloze","Eco: Budget & Tax, National Income"],
+    ["Pipes (0.5) + Partnership (0.5) — Book Qs","Ch. 19 Word Form., Ch. 20 Logical Seq., Ch. 21 Cond.","Full English Sectional Mock 4 + Error Diary","Chem Pt. 1: Matter, Atomic Structure & Periodic Table"]
+  ], b3:"Full English Sectionals + Weak Rules" },
+  { c:11, m:4, b1:[
+    ["Compound Interest (1/2.5): Tree & Ratio","Ch. 07 Calendar (1/1.5): Odd Days & Leap","Vocab PYQ Marathon + Cloze Test Accuracy","Geo: India Location, Plateaus & National Parks"],
+    ["Compound Interest (2/2.5): Half-Yearly/Install.","Ch. 07 Wrap (0.5) + Ch. 08 Clock (0.5)","Vocab PYQ Marathon + Cloze Test Accuracy","Env: Biodiversity & Conservation, Env. Schemes"],
+    ["CI Wrap (0.5) + Simple Interest (0.5)","Ch. 08 Clock (1.5/1.5): Angles & Faulty Clock","Vocab PYQ Marathon + Cloze Test Accuracy","Phy: Gravitation, SHM, Sound, Gas, Electrostatics & Optics"],
+    ["Simple Interest (1.5/1.5): SI-CI Diff & Book Qs","Ch. 22 Inequality & Ch. 23 Matrix","Vocab PYQ Marathon + Cloze Test Accuracy","Chem Pt. 2: Acids, Bases & Salts, Metals & Non-Metals"]
+  ], b3:"Vocab PYQ Marathon + Cloze Accuracy" },
+  { c:12, m:4, wrap:true, b1:[
+    ["Time, Speed & Distance (1/3): Relative & Avg","Ch. 27 Decision Making & Ch. 28 Data Suff. (1/2.5)","Full Tier-1 English Mock 1 + New Words List","Geo: Winds, Monsoon & Geomorphology"],
+    ["TSD (2/3): Trains, Crossing & Platforms","Ch. 28 Data Suff. & Ch. 29 Input-Output (2/2.5)","Full Tier-1 English Mock 2 + New Words List","Bio: Life Process, Diversity, Eye/Ear & Ecology"],
+    ["TSD (3/3): Boats & Streams + Races","Ch. 29 Wrap (0.5) + Ch. 43 Dot Situation (0.5)","Full Tier-1 English Mock 3 + New Words List","Phy: Magnetism, Instruments & Modern Physics"],
+    ["Mixture & Alligation — Replacement Qs","Ch. 44 Grouping & Ch. 45 Fig. Form. + Mixed Drills [ALL 45 LOCKED!]","Full Tier-1 English Mock 4 + Master Vocab","Chem Pt. 3 + Misc: Reactions, Bonds, Formulae & PYQs"]
+  ], b3:"100% Static Syllabus + 45 Ch. Lock Audit" }
+];
+
+function buildAssignments() {
+  const arr = [];
+  CYCLES_DATA.forEach(cd => {
+    for (let u = 1; u <= 10; u++) {
+      const aNum = (cd.c - 1) * 10 + u;
+      let ph = "B1", phName = "B1: Active Revision";
+      let slots = [];
+      if (u <= 4) {
+        const b = cd.b1[u - 1];
+        slots = [
+          b[0],
+          b[1],
+          b[2],
+          b[3],
+          `Samudramanthan Book (${u}/4): Root, Homonyms, A–Z, Syn/Ant, Idioms, OWS, Phrasal, Misspelt, Fixed Prep`
+        ];
+      } else if (u <= 7) {
+        ph = "B2"; phName = "B2: PYQ & Mind Maps";
+        const k = u - 4;
+        slots = [
+          `Cycle ${cd.c} Math PYQs (${k}/3) + Short Formula Mind Map`,
+          `Cycle ${cd.c} Reasoning PYQs (${k}/3) + Error Diary Log`,
+          `Cycle ${cd.c} English PYQs (${k}/3) + Topic Quiz`,
+          `Cycle ${cd.c} GK PYQ Recall (${k}/3) + Crisp Mind Map`,
+          `Samudramanthan Course Lecture ${k}/3 (Loop ${cd.c}) + Notes`
+        ];
+      } else if (u <= 9) {
+        ph = "B3"; phName = "B3: Sectional Practice";
+        const k = u - 7;
+        slots = [
+          `Math Sectional Test (${k}/2) + Speed Analysis`,
+          `Reasoning Sectional Test (${k}/2) + Mixed Speed Drill`,
+          `English Sectional (${k}/2): ${cd.b3}`,
+          `GK Sectional Quiz (${k}/2) + Static/CA Rapid Recall`,
+          `Samudramanthan PYQ Lecture ${k}/2 (Loop ${cd.c})`
+        ];
+      } else {
+        ph = "MOCK"; phName = cd.wrap ? "Mock + Phase B5 Wrap-Up" : "Full Mock + Buffer";
+        slots = [
+          `Full Exam Overview Mock (Testbook/Adda247) + Math Audit`,
+          `Deep Reasoning Error Analysis + Mistake Diary Update`,
+          `English Mock Error Audit + Clear Pending B1/B2 Backlog`,
+          cd.wrap ? `MODULE ${cd.m} WRAP-UP (Phase B5): Monthly CA Compilation Video + Trend Audit` : `GK Mock Audit + Clear Cycle ${cd.c} Backlog`,
+          `Buffer Unit (Loop ${cd.c}): Vocab Quiz + Compile New Words Master Notes`
+        ];
+      }
+      arr.push({ num: aNum, code: 'A' + aNum, cycle: cd.c, uInC: u, module: cd.m, ph, phName, slots });
+    }
+  });
+
+  const caRot = [
+    "Appointments (23.6% CA): RBI Governors/EDs & Banking Heads",
+    "Appointments (23.6% CA): State Governors, CMs & Finance Commission",
+    "Appointments (23.6% CA): Defence Chiefs, Railway Board & Const./Stat. Heads",
+    "Reports & Rankings (6.9% CA): HDI, World Happiness, Swachh Survekshan, CPI",
+    "Defence & Ops (18.1% CA): Bilateral Military Exercises & Major Operations",
+    "Int. & National News (18.1% CA): IMEC, Chabahar, Ramsar Sites & Govt. Portals"
+  ];
+  for (let aNum = 121; aNum <= 150; aNum++) {
+    const cycle = Math.ceil(aNum / 10);
+    const uInC = ((aNum - 1) % 10) + 1;
+    const isMock = aNum % 2 === 1;
+    const mkNum = Math.ceil((aNum - 120) / 2);
+    const mmCyc = ((aNum - 121) % 12) + 1;
+    const caTxt = caRot[(aNum - 121) % caRot.length];
+    const slots = isMock ? [
+      `Phase B5 Full Tier-1 Mock #${mkNum} (Testbook/Adda247 — 60m)`,
+      `2-Hour Deep Mock #${mkNum} Analysis (Math + Reasoning 45 Ch.)`,
+      `English Mock #${mkNum} Audit + Error Diary Revision`,
+      caTxt,
+      `Samudramanthan Compiled New Words Master List — Rapid Drill`
+    ] : [
+      `Weak-Area Math Sectional + Cycle ${mmCyc} Formula Mind Map`,
+      `All 45 Reasoning Mixed Speed Drill + Error Diary Traps`,
+      `English High-Speed RC/Cloze/PQRS + Mistake Notebook`,
+      caTxt,
+      `Samudramanthan New Words Master List + Quiz`
+    ];
+    arr.push({
+      num: aNum, code: 'A' + aNum, cycle, uInC, module: 5,
+      ph: isMock ? "MOCK" : "M5",
+      phName: isMock ? `Phase B5: Full Mock #${mkNum}` : "Phase B5: Dynamic CA & Revision",
+      slots
+    });
+  }
+  return arr;
+}
+
+/* ========== 3. COMPLETE SUBJECT-WISE TOPIC MASTER CATALOG ========== */
+const SUBJECT_TOPICS = {
+  math: {
+    label: "📐 Math",
+    color: "#ff1744",
+    items: [
+      { id:"m01", tag:"Advance", name:"Geometry Pt. 1 (Lines, Angles, Triangles)", c:1 },
+      { id:"m02", tag:"Arithmetic", name:"Simplification", c:1 },
+      { id:"m03", tag:"Advance", name:"Geometry Pt. 2 (Circles, Quad., Polygons)", c:2 },
+      { id:"m04", tag:"Arithmetic", name:"Ratio & Proportion", c:2 },
+      { id:"m05", tag:"Advance", name:"Trigonometry", c:3 },
+      { id:"m06", tag:"Advance", name:"Height & Distance", c:3 },
+      { id:"m07", tag:"Advance", name:"Algebra", c:4 },
+      { id:"m08", tag:"Number", name:"Surds & Indices", c:4 },
+      { id:"m09", tag:"Advance", name:"Mensuration-2D", c:5 },
+      { id:"m10", tag:"Advance", name:"Coordinate Geometry", c:5 },
+      { id:"m11", tag:"Advance", name:"Mensuration-3D", c:6 },
+      { id:"m12", tag:"Arithmetic", name:"Average", c:6 },
+      { id:"m13", tag:"Arithmetic", name:"Percentage", c:7 },
+      { id:"m14", tag:"DI", name:"Data Interpretation (Bar, Pie, Table, Line)", c:7 },
+      { id:"m15", tag:"Number", name:"Number System (Divisibility, Remainder, HCF/LCM)", c:8 },
+      { id:"m16", tag:"Stats", name:"Statistics (Mean, Median, Mode, Variance)", c:8 },
+      { id:"m17", tag:"Arithmetic", name:"Profit & Loss", c:9 },
+      { id:"m18", tag:"Arithmetic", name:"Discount", c:9 },
+      { id:"m19", tag:"Arithmetic", name:"Time & Work", c:10 },
+      { id:"m20", tag:"Arithmetic", name:"Pipes & Cistern", c:10 },
+      { id:"m21", tag:"Arithmetic", name:"Partnership", c:10 },
+      { id:"m22", tag:"Arithmetic", name:"Compound Interest", c:11 },
+      { id:"m23", tag:"Arithmetic", name:"Simple Interest", c:11 },
+      { id:"m24", tag:"Arithmetic", name:"Time, Speed & Distance (Trains, Boats & Races)", c:12 },
+      { id:"m25", tag:"Arithmetic", name:"Mixture & Alligation", c:12 }
+    ]
+  },
+  reasoning: {
+    label: "🧠 Reasoning (45)",
+    color: "#ffab00",
+    items: [
+      { id:"r30", tag:"Analytical • High", name:"Ch. 30 Statement & Assumptions", c:1 },
+      { id:"r31", tag:"Analytical • High", name:"Ch. 31 Statement & Conclusion", c:1 },
+      { id:"r17", tag:"Verbal • High", name:"Ch. 17 Dictionary Order", c:1 },
+      { id:"r25", tag:"Verbal • High", name:"Ch. 25 Address Matching", c:1 },
+      { id:"r32", tag:"Analytical • High", name:"Ch. 32 Course of Action", c:2 },
+      { id:"r33", tag:"Analytical • High", name:"Ch. 33 Statement & Argument", c:2 },
+      { id:"r34", tag:"Analytical • High", name:"Ch. 34 Cause & Effect", c:2 },
+      { id:"r14", tag:"Verbal • High", name:"Ch. 14 Mathematical Operations", c:2 },
+      { id:"r05", tag:"Verbal • High", name:"Ch. 05 Coding-Decoding", c:3 },
+      { id:"r18", tag:"Verbal • High", name:"Ch. 18 Alphabet Test", c:3 },
+      { id:"r03", tag:"Verbal • High", name:"Ch. 03 Analogy Test", c:4 },
+      { id:"r04", tag:"Verbal • High", name:"Ch. 04 Classification", c:4 },
+      { id:"r09", tag:"Verbal • High", name:"Ch. 09 Series", c:5 },
+      { id:"r10", tag:"Verbal • High", name:"Ch. 10 Missing Number", c:5 },
+      { id:"r16", tag:"Verbal • High", name:"Ch. 16 Syllogism", c:6 },
+      { id:"r15", tag:"Verbal • High", name:"Ch. 15 Venn Diagram", c:6 },
+      { id:"r01", tag:"Verbal • Medium", name:"Ch. 01 Direction Test", c:7 },
+      { id:"r06", tag:"Verbal • Medium", name:"Ch. 06 Blood Relation", c:7 },
+      { id:"r12", tag:"Verbal • Medium", name:"Ch. 12 Ranking Test", c:7 },
+      { id:"r13", tag:"Verbal • Medium", name:"Ch. 13 Order Sequence", c:7 },
+      { id:"r02", tag:"Verbal • Medium", name:"Ch. 02 Dice", c:8 },
+      { id:"r26", tag:"Verbal • Medium", name:"Ch. 26 Cube and Cuboid", c:8 },
+      { id:"r40", tag:"Non-Verbal • Medium", name:"Ch. 40 Mirror & Water Image", c:8 },
+      { id:"r41", tag:"Non-Verbal • Medium", name:"Ch. 41 Paper Cutting & Folding", c:8 },
+      { id:"r35", tag:"Non-Verbal • Medium", name:"Ch. 35 Counting of Figures", c:9 },
+      { id:"r36", tag:"Non-Verbal • Medium", name:"Ch. 36 Figure Analogy", c:9 },
+      { id:"r37", tag:"Non-Verbal • Medium", name:"Ch. 37 Figure Series", c:9 },
+      { id:"r38", tag:"Non-Verbal • Medium", name:"Ch. 38 Figure Classification", c:9 },
+      { id:"r39", tag:"Non-Verbal • Medium", name:"Ch. 39 Figure Completion", c:9 },
+      { id:"r42", tag:"Non-Verbal • Medium", name:"Ch. 42 Embedded Figures", c:9 },
+      { id:"r11", tag:"Verbal • Low", name:"Ch. 11 Seating Arrangement", c:10 },
+      { id:"r24", tag:"Verbal • Low", name:"Ch. 24 Puzzle Test", c:10 },
+      { id:"r19", tag:"Verbal • Low", name:"Ch. 19 Word Formation", c:10 },
+      { id:"r20", tag:"Verbal • Low", name:"Ch. 20 Logical Sequence of Words", c:10 },
+      { id:"r21", tag:"Verbal • Low", name:"Ch. 21 Conditional Number/Letter/Sign", c:10 },
+      { id:"r07", tag:"Verbal • Low", name:"Ch. 07 Calendar", c:11 },
+      { id:"r08", tag:"Verbal • Low", name:"Ch. 08 Clock", c:11 },
+      { id:"r22", tag:"Verbal • Low", name:"Ch. 22 Inequality", c:11 },
+      { id:"r23", tag:"Verbal • Low", name:"Ch. 23 Matrix", c:11 },
+      { id:"r27", tag:"Verbal • Low", name:"Ch. 27 Decision Making", c:12 },
+      { id:"r28", tag:"Verbal • Low", name:"Ch. 28 Data Sufficiency", c:12 },
+      { id:"r29", tag:"Verbal • Low", name:"Ch. 29 Input-Output", c:12 },
+      { id:"r43", tag:"Non-Verbal • Low", name:"Ch. 43 Dot Situation", c:12 },
+      { id:"r44", tag:"Non-Verbal • Low", name:"Ch. 44 Grouping of Figures", c:12 },
+      { id:"r45", tag:"Non-Verbal • Low", name:"Ch. 45 Figure Formation", c:12 }
+    ]
+  },
+  english: {
+    label: "📝 English",
+    color: "#38bdf8",
+    items: [
+      { id:"e01", tag:"Grammar", name:"Tense", c:1 },
+      { id:"e02", tag:"Grammar", name:"Conditionals", c:1 },
+      { id:"e03", tag:"Grammar", name:"Question Tags", c:1 },
+      { id:"e04", tag:"Grammar", name:"Subject-Verb Agreement", c:2 },
+      { id:"e05", tag:"Grammar", name:"Nouns", c:2 },
+      { id:"e06", tag:"Grammar", name:"Verbs (Basic + Non-Finite)", c:3 },
+      { id:"e07", tag:"Grammar", name:"Modals", c:3 },
+      { id:"e08", tag:"Grammar", name:"Voice (Active / Passive)", c:4 },
+      { id:"e09", tag:"Grammar", name:"Direct & Indirect Speech (Narration)", c:4 },
+      { id:"e10", tag:"Grammar", name:"Pronouns", c:5 },
+      { id:"e11", tag:"Grammar", name:"Articles", c:5 },
+      { id:"e12", tag:"Grammar", name:"Adjectives", c:6 },
+      { id:"e13", tag:"Grammar", name:"Adverbs", c:6 },
+      { id:"e14", tag:"Grammar", name:"Prepositions & Fixed Prepositions", c:7 },
+      { id:"e15", tag:"Grammar", name:"Conjunctions (Grammar Complete)", c:7 },
+      { id:"e16", tag:"Practice", name:"Reading Comprehension (RC) Drills", c:8 },
+      { id:"e17", tag:"Practice", name:"PQRS (Para Jumbles) High-Level Drills", c:9 },
+      { id:"e18", tag:"Practice", name:"Cloze Test Accuracy Drills", c:11 },
+      { id:"e19", tag:"Practice", name:"Error Detection & Sentence Improvement", c:6 },
+      { id:"e20", tag:"Practice", name:"Fill in the Blanks + Full English Sectionals", c:10 },
+      { id:"e21", tag:"Revision", name:"Complete Grammar Revision + Weak Rules Audit", c:12 }
+    ]
+  },
+  gk: {
+    label: "🌍 GK / GS & CA",
+    color: "#00e676",
+    items: [
+      { id:"g01", tag:"Static+CA", name:"Sports", c:1 },
+      { id:"g02", tag:"Polity", name:"New Criminal Laws (BNS, BNSS, BSA), President & VP", c:1 },
+      { id:"g03", tag:"Geography", name:"Minerals", c:1 },
+      { id:"g04", tag:"Economy", name:"Five Year Plans & Industrial Policy", c:1 },
+      { id:"g05", tag:"Static+CA", name:"Govt. Schemes", c:2 },
+      { id:"g06", tag:"Polity", name:"Parliament, Emergency & Amendments", c:2 },
+      { id:"g07", tag:"Geography", name:"Soil & Agriculture", c:2 },
+      { id:"g08", tag:"History", name:"British Admin & Eco. Policy, Tribal/Peasant", c:2 },
+      { id:"g09", tag:"Static+CA", name:"Awards & Honours", c:3 },
+      { id:"g10", tag:"Polity", name:"Supreme Court & HC, Constitutional Bodies", c:3 },
+      { id:"g11", tag:"Geography", name:"Demographics (Census)", c:3 },
+      { id:"g12", tag:"History", name:"Freedom Struggle Pt. 1 (1857–1919)", c:3 },
+      { id:"g13", tag:"Static+CA", name:"Science & Tech / ISRO", c:4 },
+      { id:"g14", tag:"History", name:"Freedom Struggle Pt. 2 (1919–1947) & Post-Indep.", c:4 },
+      { id:"g15", tag:"Geography", name:"Rivers & World Map", c:4 },
+      { id:"g16", tag:"Economy", name:"BOP, Poverty & Int. Trade", c:4 },
+      { id:"g17", tag:"Static", name:"Festivals, Fairs, Musical Instruments & Gharanas", c:5 },
+      { id:"g18", tag:"History", name:"Delhi Sultanate, Mughal & Sur Dynasty", c:5 },
+      { id:"g19", tag:"Polity", name:"Local Govt., Salient Features, Fundamental Rights", c:5 },
+      { id:"g20", tag:"Environment", name:"Basics of Environment (AQI, Pollutants)", c:5 },
+      { id:"g21", tag:"Static", name:"Int. & National Organisations", c:6 },
+      { id:"g22", tag:"Geography", name:"Earth's Interior, Plate Tectonics & Atmosphere", c:6 },
+      { id:"g23", tag:"History", name:"Advent of Europeans & Social Reforms", c:6 },
+      { id:"g24", tag:"Physics", name:"Units & Dim., Force & Motion, Work/Energy", c:6 },
+      { id:"g25", tag:"Static", name:"Temples & Monuments, Books & Authors", c:7 },
+      { id:"g26", tag:"History", name:"Indus Valley, Prehistoric & Vedic Period", c:7 },
+      { id:"g27", tag:"Economy", name:"Demand & Supply, Basics of Economy", c:7 },
+      { id:"g28", tag:"Biology", name:"Ecosystem, Diseases & Micronutrients", c:7 },
+      { id:"g29", tag:"Static", name:"Classical & Folk Dances", c:8 },
+      { id:"g30", tag:"History", name:"Mahajanapadas, Mauryas, Buddhism/Jainism", c:8 },
+      { id:"g31", tag:"Geography", name:"Solar System, Transport & Himalayas", c:8 },
+      { id:"g32", tag:"Economy", name:"Money & Banking, Monetary Policy", c:8 },
+      { id:"g33", tag:"Polity", name:"PM & COM, DPSP & FD, State Legislature", c:9 },
+      { id:"g34", tag:"History", name:"Gupta, Sangam & Early Medieval", c:9 },
+      { id:"g35", tag:"Geography", name:"Northern Plains & Islands, Forests, Rocks, Dams/Lakes", c:9 },
+      { id:"g36", tag:"Biology", name:"Cells & Human Systems", c:9 },
+      { id:"g37", tag:"Polity", name:"Preamble, UT & Citizenship, Making/Acts/Sources", c:10 },
+      { id:"g38", tag:"History", name:"Vijayanagara, Bhakti/Sufi & Maratha", c:10 },
+      { id:"g39", tag:"Economy", name:"Budget & Tax, National Income", c:10 },
+      { id:"g40", tag:"Chemistry", name:"Chem Pt. 1: Matter, Atomic Structure & Periodic Table", c:10 },
+      { id:"g41", tag:"Geography", name:"India Location, Plateaus & National Parks", c:11 },
+      { id:"g42", tag:"Environment", name:"Biodiversity & Conservation, Env. Schemes", c:11 },
+      { id:"g43", tag:"Physics", name:"Gravitation, SHM, Sound, Gas, Electrostatics & Optics", c:11 },
+      { id:"g44", tag:"Chemistry", name:"Chem Pt. 2: Acids, Bases & Salts, Metals & Non-Metals", c:11 },
+      { id:"g45", tag:"Geography", name:"Winds, Monsoon & Geomorphology", c:12 },
+      { id:"g46", tag:"Biology", name:"Life Process, Diversity, Eye/Ear & Ecology", c:12 },
+      { id:"g47", tag:"Physics", name:"Magnetism, Instruments & Modern Physics", c:12 },
+      { id:"g48", tag:"Chemistry", name:"Chem Pt. 3 + Misc: Reactions, Bonds, Formulae & PYQs", c:12 },
+      { id:"g49", tag:"Dynamic CA", name:"Appointments (23.6%): RBI, Governors, Finance Comm., Defence, Railway, Const. Heads", c:13 },
+      { id:"g50", tag:"Dynamic CA", name:"Reports & Rankings (6.9%): HDI, Happiness, Swachh Survekshan, CPI", c:14 },
+      { id:"g51", tag:"Dynamic CA", name:"Defence, Int. & National News (18.1%): Exercises, IMEC, Chabahar, Ramsar, Portals", c:15 }
+    ]
+  },
+  vocab: {
+    label: "📖 Vocab Loop",
+    color: "#d500f9",
+    items: [
+      { id:"v01", tag:"Book Pillar", name:"Root Words (Samudramanthan)", c:1 },
+      { id:"v02", tag:"Book Pillar", name:"Homonyms & Confusing Words", c:1 },
+      { id:"v03", tag:"Book Pillar", name:"A–Z Vocabulary Core", c:2 },
+      { id:"v04", tag:"Book Pillar", name:"Frequent Synonyms & Antonyms", c:3 },
+      { id:"v05", tag:"Book Pillar", name:"Idioms & Phrases", c:4 },
+      { id:"v06", tag:"Book Pillar", name:"One Word Substitutions (OWS)", c:5 },
+      { id:"v07", tag:"Book Pillar", name:"Phrasal Verbs", c:6 },
+      { id:"v08", tag:"Book Pillar", name:"Misspelt Words", c:7 },
+      { id:"v09", tag:"Book Pillar", name:"Fixed Prepositions", c:8 },
+      { id:"v10", tag:"Course+PYQ", name:"Vocab Loops 1–4 Complete (Book + Course + PYQ)", c:4 },
+      { id:"v11", tag:"Course+PYQ", name:"Vocab Loops 5–8 Complete (Book + Course + PYQ)", c:8 },
+      { id:"v12", tag:"Course+PYQ", name:"Vocab Loops 9–12 Complete + New Words Master List", c:12 }
+    ]
+  }
+};
+
+const ALL_ASSIGNMENTS = buildAssignments();
+const SUB_NAMES = ["Math", "Reasoning", "English", "GK / CA", "Vocab Loop"];
+const CB_ICONS = ["📖", "✍️", "✅"];
+const CB_LABELS = ["Rev", "PYQ", "Done"];
+const TOPIC_ICONS = ["📖", "✍️", "🔄", "✅"];
+const TOPIC_LABELS = ["Read", "Book", "PYQ", "Done"];
+
+const TOTAL_TOPIC_COUNT = Object.values(SUBJECT_TOPICS).reduce((a, s) => a + s.items.length, 0);
+
+/* ========== 4. STATE & PERSISTENCE ========== */
+const STORE_KEY = 'swabhimaan_assign_v5';
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function freshState() {
+  return {
+    activeA: 1,
+    activeSubject: 'math',
+    customText: {},  // { "a1-s0": "..." }
+    checks: {},      // { "a1-s0-c2": true }
+    tChecks: {},     // { "m01-3": true }
+    openCycles: { 1: true },
+    mocks: [],
+    plats: ["Testbook", "Adda247", "Oliveboard", "Pinnacle", "RWA", "SuperMocks"]
+  };
+}
+let S = freshState();
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) S = Object.assign(freshState(), JSON.parse(raw));
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { toast('Storage full! Backup data.'); }
+}
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+function isAssignmentDone(aNum) {
+  for (let si = 0; si < 5; si++) {
+    if (!S.checks[`a${aNum}-s${si}-c2`]) return false;
+  }
+  return true;
+}
+function findNextPendingA() {
+  for (let a = 1; a <= 150; a++) {
+    if (!isAssignmentDone(a)) return a;
+  }
+  return 150;
+}
+function cycleProgress(cNum) {
+  const start = (cNum - 1) * 10 + 1;
+  let done = 0;
+  for (let a = start; a < start + 10; a++) {
+    for (let si = 0; si < 5; si++) {
+      if (S.checks[`a${a}-s${si}-c2`]) done++;
+    }
+  }
+  return Math.round((done / 50) * 100);
+}
+function updateHeaderKPI() {
+  let doneSlots = 0, doneA = 0;
+  for (let a = 1; a <= 150; a++) {
+    if (isAssignmentDone(a)) doneA++;
+    for (let si = 0; si < 5; si++) {
+      if (S.checks[`a${a}-s${si}-c2`]) doneSlots++;
+    }
+  }
+  const pct = Math.round((doneSlots / 750) * 100);
+  document.getElementById('overallPill').textContent = `${pct}% • ${doneA}/150 Done`;
+}
+
+/* ========== 5. ACTIVE ASSIGNMENT CARD ========== */
+function populateJumpSelect() {
+  const sel = document.getElementById('jumpASelect');
+  sel.innerHTML = ALL_ASSIGNMENTS.map(a => `<option value="${a.num}">${a.code} (C${a.cycle} • ${a.ph})</option>`).join('');
+  sel.value = String(S.activeA);
+}
+function renderActiveAssignment() {
+  const aObj = ALL_ASSIGNMENTS[S.activeA - 1];
+  document.getElementById('jumpASelect').value = String(aObj.num);
+  document.getElementById('todayHeading').textContent = `🎯 ACTIVE ASSIGNMENT — ${aObj.code} (CYCLE ${aObj.cycle} • ${aObj.phName})`;
+  document.getElementById('todaySub').textContent = `${MODULE_META[aObj.module].title} • Zero-Fatigue Self-Paced Unit ${aObj.uInC}/10`;
+  document.getElementById('btnDoneA').textContent = isAssignmentDone(aObj.num) ? `↺ Unmark ${aObj.code}` : `✅ Complete ${aObj.code}`;
+
+  const grid = document.getElementById('todayGrid');
+  grid.innerHTML = '';
+  aObj.slots.forEach((txt, si) => {
+    const key = `a${aObj.num}-s${si}`;
+    const displayTxt = S.customText[key] !== undefined ? S.customText[key] : txt;
+    const isDone = !!S.checks[`${key}-c2`];
+    const card = document.createElement('div');
+    card.className = 't-slot' + (isDone ? ' done-slot' : '');
+    let cbsHtml = '';
+    CB_ICONS.forEach((ic, ci) => {
+      const cid = `${key}-c${ci}`;
+      const on = !!S.checks[cid];
+      cbsHtml += `<div class="cb ${on ? 'on' : ''}" data-cid="${cid}">${ic}<span>${CB_LABELS[ci]}</span></div>`;
+    });
+    card.innerHTML = `
+      <div>
+        <div class="t-slot-hd">${SUB_NAMES[si]}</div>
+        <div class="t-slot-txt">${displayTxt}</div>
+      </div>
+      <div class="cbs">${cbsHtml}</div>
+    `;
+    card.querySelectorAll('.cb').forEach(el => {
+      el.addEventListener('click', () => toggleAssignCheck(el.getAttribute('data-cid')));
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ========== 6. ASSIGNMENT SCHEDULE (15 CYCLES × 10 ASSIGNMENTS) ========== */
+function renderSchedule() {
+  const fm = document.getElementById('fMonth').value;
+  const fp = document.getElementById('fPhase').value;
+  const fq = (document.getElementById('fSearch').value || '').trim().toLowerCase();
+  const box = document.getElementById('scheduleList');
+  box.innerHTML = '';
+
+  let lastMod = 0;
+  for (let cNum = 1; cNum <= 15; cNum++) {
+    const cUnits = ALL_ASSIGNMENTS.filter(a => a.cycle === cNum);
+    const mod = cUnits[0].module;
+    if (fm !== 'a' && String(mod) !== fm) continue;
+
+    const matching = cUnits.filter(a => {
+      if (fp !== 'a' && a.ph !== fp) return false;
+      if (!fq) return true;
+      const joined = `${a.code} cycle ${a.cycle} ${a.phName} ` + a.slots.map((s, si) => S.customText[`a${a.num}-s${si}`] || s).join(' ');
+      return joined.toLowerCase().includes(fq);
+    });
+    if (!matching.length) continue;
+
+    if (mod !== lastMod) {
+      lastMod = mod;
+      const mm = MODULE_META[mod];
+      const hd = document.createElement('div');
+      hd.className = `phase-hd m${mod}`;
+      hd.innerHTML = `<div><div>${mm.ico} ${mm.title}</div><div class="sub">${mm.sub}</div></div>`;
+      box.appendChild(hd);
+    }
+
+    const pg = cycleProgress(cNum);
+    const bc = pg === 100 ? 'badge-green' : pg > 0 ? 'badge-yellow' : 'badge-purple';
+    const isOpen = !!S.openCycles[cNum] || !!fq || fp !== 'a';
+
+    const card = document.createElement('div');
+    card.className = 'month';
+    card.id = `cyc-${cNum}`;
+
+    let rowsHtml = '';
+    matching.forEach(a => {
+      const doneRow = isAssignmentDone(a.num) ? 'day-done-row' : '';
+      let tds = `<td class="wk">${a.code}<span class="wk-sub">Unit ${a.uInC}/10</span><span class="phase-tag pt-${a.ph}">${a.ph}</span></td>`;
+      a.slots.forEach((txt, si) => {
+        const key = `a${a.num}-s${si}`;
+        const val = S.customText[key] !== undefined ? S.customText[key] : txt;
+        let cbs = '';
+        CB_ICONS.forEach((ic, ci) => {
+          const cid = `${key}-c${ci}`;
+          const on = !!S.checks[cid];
+          cbs += `<div class="cb ${on ? 'on' : ''}" data-cid="${cid}">${ic}<span>${CB_LABELS[ci]}</span></div>`;
+        });
+        tds += `<td><textarea class="topic-in" data-tkey="${key}">${val}</textarea><div class="cbs">${cbs}</div></td>`;
+      });
+      rowsHtml += `<tr class="${doneRow}">${tds}</tr>`;
+    });
+
+    const startA = (cNum - 1) * 10 + 1;
+    card.innerHTML = `
+      <div class="month-hd" data-toggle-cyc="${cNum}">
+        <div class="month-l">
+          <span class="month-ico">${cNum > 12 ? '👑' : '⚔️'}</span>
+          <div>
+            <div class="month-nm">Cycle ${cNum} • Assignments A${startA}–A${startA + 9}</div>
+            <div class="month-sub">${cNum <= 12 ? 'B1 (1–4) • B2 PYQ (5–7) • B3 Sectional (8–9) • Full Mock (10)' : 'Phase B5 Alternate-Unit Full Tier-1 Mocks + Dynamic CA'}</div>
+          </div>
+        </div>
+        <div class="month-r">
+          <span class="badge ${bc}">${pg}%</span>
+          <span style="font-size:0.75rem; color:var(--txt2);">${isOpen ? '▲' : '▼'}</span>
+        </div>
+      </div>
+      <div class="month-body ${isOpen ? '' : 'hide'}">
+        <table>
+          <thead><tr><th>Assign</th>${SUB_NAMES.map(s => `<th>${s}</th>`).join('')}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+
+    card.querySelector('[data-toggle-cyc]').addEventListener('click', () => {
+      S.openCycles[cNum] = !S.openCycles[cNum];
+      save();
+      renderSchedule();
+    });
+    card.querySelectorAll('.cb').forEach(el => {
+      el.addEventListener('click', () => toggleAssignCheck(el.getAttribute('data-cid')));
+    });
+    card.querySelectorAll('.topic-in').forEach(ta => {
+      ta.addEventListener('change', () => {
+        S.customText[ta.getAttribute('data-tkey')] = ta.value;
+        save();
+        renderActiveAssignment();
+      });
+    });
+
+    box.appendChild(card);
+  }
+}
+
+function toggleAssignCheck(cid) {
+  if (S.checks[cid]) delete S.checks[cid];
+  else S.checks[cid] = true;
+  save();
+  updateHeaderKPI();
+  renderActiveAssignment();
+  renderSchedule();
+  if (document.getElementById('d').classList.contains('on')) drawCharts();
+}
+
+/* ========== 7. SUBJECT-WISE TOPIC CHECKLISTS (ALL 5 SUBJECTS) ========== */
+function populateTopicCycleFilter() {
+  const sel = document.getElementById('tCycleFilter');
+  let opts = '<option value="a">All Cycles (C1–C15)</option>';
+  for (let c = 1; c <= 15; c++) opts += `<option value="${c}">Cycle ${c}</option>`;
+  sel.innerHTML = opts;
+}
+function renderSubjectPills() {
+  const wrap = document.getElementById('subjPills');
+  wrap.innerHTML = '';
+  Object.keys(SUBJECT_TOPICS).forEach(key => {
+    const subj = SUBJECT_TOPICS[key];
+    const done = subj.items.filter(it => !!S.tChecks[`${it.id}-3`]).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'subj-pill' + (S.activeSubject === key ? ' on' : '');
+    btn.innerHTML = `<span>${subj.label}</span><span class="cnt">${done}/${subj.items.length}</span>`;
+    btn.addEventListener('click', () => {
+      S.activeSubject = key;
+      save();
+      renderSubjectPills();
+      renderSubjectTopics();
+    });
+    wrap.appendChild(btn);
+  });
+}
+function renderSubjectTopics() {
+  const subj = SUBJECT_TOPICS[S.activeSubject] || SUBJECT_TOPICS.math;
+  const cf = document.getElementById('tCycleFilter').value;
+  const sf = document.getElementById('tStatusFilter').value;
+  const fq = (document.getElementById('tSearch').value || '').trim().toLowerCase();
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+
+  subj.items.forEach(it => {
+    const done = !!S.tChecks[`${it.id}-3`];
+    if (cf !== 'a' && String(it.c) !== cf) return;
+    if (sf === 'done' && !done) return;
+    if (sf === 'pending' && done) return;
+    if (fq && !(it.name + ' ' + it.tag + ' c' + it.c).toLowerCase().includes(fq)) return;
+
+    const card = document.createElement('div');
+    card.className = 'r-card' + (done ? ' done' : '');
+    let cbs = '';
+    TOPIC_ICONS.forEach((ic, idx) => {
+      const tid = `${it.id}-${idx}`;
+      const on = !!S.tChecks[tid];
+      cbs += `<div class="cb ${on ? 'on' : ''}" data-tid="${tid}">${ic}<span>${TOPIC_LABELS[idx]}</span></div>`;
+    });
+    const badgeCls = it.c <= 6 ? 'badge-red' : it.c <= 9 ? 'badge-yellow' : 'badge-purple';
+    card.innerHTML = `
+      <div class="r-top">
+        <span class="badge ${badgeCls}">C${it.c}</span>
+        <span style="font-size:0.65rem; font-weight:800; color:var(--txt3); text-transform:uppercase;">${it.tag}</span>
+      </div>
+      <div class="r-name">${it.name}</div>
+      <div class="cbs">${cbs}</div>
+    `;
+    card.querySelectorAll('.cb').forEach(el => {
+      el.addEventListener('click', () => {
+        const tid = el.getAttribute('data-tid');
+        if (S.tChecks[tid]) delete S.tChecks[tid];
+        else S.tChecks[tid] = true;
+        save();
+        renderSubjectPills();
+        renderSubjectTopics();
+        if (document.getElementById('d').classList.contains('on')) drawCharts();
+      });
+    });
+    grid.appendChild(card);
+  });
+
+  if (!grid.children.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--txt3);">No topics match your current filter.</div>`;
+  }
+}
+
+/* ========== 8. BATTLE LOG (MOCKS) ========== */
+function renderPlats() {
+  document.getElementById('mPlat').innerHTML = S.plats.map(p => `<option>${p}</option>`).join('');
+}
+function calcP() {
+  const r = +document.getElementById('mRk').value;
+  const t = +document.getElementById('mTt').value;
+  document.getElementById('mPerc').textContent = (t > 0 && r > 0 && r <= t) ? (((t - r) / t) * 100).toFixed(2) + '%' : '0.00%';
+}
+function renderMocks() {
+  renderPlats();
+  const tb = document.getElementById('mBody');
+  if (!S.mocks.length) {
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--txt3)">No battles logged yet. Log your Mock after A10!</td></tr>';
+    return;
+  }
+  tb.innerHTML = [...S.mocks].sort((a, b) => new Date(b.d) - new Date(a.d)).map(m => {
+    const c = m.p >= 90 ? 'badge-green' : m.p >= 80 ? 'badge-yellow' : 'badge-red';
+    return `<tr>
+      <td>${m.d}</td>
+      <td><b>${m.pl}</b></td>
+      <td>${m.ty}</td>
+      <td><b>${m.sc}</b></td>
+      <td><span class="badge ${c}">${m.p}%</span></td>
+      <td style="font-size:0.72rem; color:var(--txt2); max-width:180px;">${m.nt || '-'}</td>
+      <td><button class="btn btn-sm" data-del-mock="${m.id}" type="button">🗑️</button></td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('[data-del-mock]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.getAttribute('data-del-mock'));
+      S.mocks = S.mocks.filter(x => x.id !== id);
+      save(); renderMocks(); drawCharts(); toast('Deleted battle');
+    });
+  });
+}
+
+/* ========== 9. 5 LIVE TRACKER GRAPHS ========== */
+function drawCharts() {
+  updateIntelKPIs();
+  drawCycleChart('cCycles');
+  drawTopicMasteryChart('cTopicMastery');
+  drawSubjectChart('cSubjects');
+  drawLine('cTrend');
+  drawBar('cPlat');
+}
+
+function updateIntelKPIs() {
+  let doneSlots = 0, doneA = 0;
+  for (let a = 1; a <= 150; a++) {
+    if (isAssignmentDone(a)) doneA++;
+    for (let si = 0; si < 5; si++) {
+      if (S.checks[`a${a}-s${si}-c2`]) doneSlots++;
+    }
+  }
+  let masteredTopics = 0;
+  Object.values(SUBJECT_TOPICS).forEach(s => {
+    s.items.forEach(it => { if (S.tChecks[`${it.id}-3`]) masteredTopics++; });
+  });
+  document.getElementById('ikAssign').textContent = `${doneA} / 150`;
+  document.getElementById('ikOverall').textContent = Math.round((doneSlots / 750) * 100) + '%';
+  document.getElementById('ikTopics').textContent = `${masteredTopics} / ${TOTAL_TOPIC_COUNT}`;
+  if (S.mocks.length) {
+    const avg = (S.mocks.reduce((a, m) => a + (+m.p), 0) / S.mocks.length).toFixed(1);
+    document.getElementById('ikMock').textContent = avg + '%';
+  } else {
+    document.getElementById('ikMock').textContent = '--%';
+  }
+}
+
+function drawCycleChart(id) {
+  const cv = document.getElementById(id);
+  if (!cv || !cv.clientWidth) return;
+  const r = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 220;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(r, r);
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+  const padL = 34, padR = 12, padT = 20, padB = 34;
+  const cw = w - padL - padR, ch = h - padT - padB;
+
+  ctx.strokeStyle = dk ? 'rgba(255,200,200,0.12)' : 'rgba(0,0,0,0.06)';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + ch - (ch / 4) * i;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
+    ctx.fillStyle = dk ? '#8c5a5a' : '#666';
+    ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(i * 25 + '%', padL - 5, y + 3);
+  }
+  const sp = cw / 15, bw = Math.max(10, sp * 0.62);
+  for (let c = 1; c <= 15; c++) {
+    const val = cycleProgress(c);
+    const bh = Math.max(val > 0 ? 4 : 2, (val / 100) * ch);
+    const x = padL + (c - 1) * sp + (sp - bw) / 2;
+    const y = padT + ch - bh;
+    ctx.fillStyle = val === 100 ? '#00e676' : val >= 50 ? '#ffab00' : val > 0 ? '#ff1744' : (dk ? 'rgba(220,20,60,0.22)' : 'rgba(220,20,60,0.15)');
+    ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('C' + c, x + bw / 2, padT + ch + 14);
+    if (val > 0) {
+      ctx.fillStyle = val === 100 ? '#00e676' : '#ffab00';
+      ctx.font = 'bold 9px sans-serif';
+      ctx.fillText(val + '%', x + bw / 2, y - 5);
+    }
+    if (c % 3 === 1) {
+      ctx.fillStyle = dk ? '#8c5a5a' : '#996666';
+      ctx.font = 'bold 9px sans-serif';
+      ctx.fillText('M' + Math.ceil(c / 3), padL + (c - 1) * sp + sp * 1.5, h - 4);
+    }
+  }
+}
+
+function drawTopicMasteryChart(id) {
+  const cv = document.getElementById(id);
+  if (!cv || !cv.clientWidth) return;
+  const r = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 220;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(r, r);
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const keys = Object.keys(SUBJECT_TOPICS);
+  const padL = 96, padR = 56, rowH = 38, startY = 18;
+  const barMax = Math.max(60, w - padL - padR);
+
+  keys.forEach((k, i) => {
+    const subj = SUBJECT_TOPICS[k];
+    const tot = subj.items.length;
+    const done = subj.items.filter(it => !!S.tChecks[`${it.id}-3`]).length;
+    const pct = tot ? Math.round((done / tot) * 100) : 0;
+    const y = startY + i * rowH;
+
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(subj.label.replace(/^[^ ]+ /, ''), padL - 8, y + 16);
+
+    ctx.fillStyle = dk ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+    ctx.fillRect(padL, y + 4, barMax, 18);
+
+    ctx.fillStyle = subj.color;
+    ctx.fillRect(padL, y + 4, Math.max(pct > 0 ? 4 : 0, (pct / 100) * barMax), 18);
+
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`${done}/${tot} (${pct}%)`, padL + barMax + 6, y + 17);
+  });
+}
+
+function drawSubjectChart(id) {
+  const cv = document.getElementById(id);
+  if (!cv || !cv.clientWidth) return;
+  const r = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 220;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(r, r);
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const counts = [0, 0, 0, 0, 0];
+  for (let a = 1; a <= 150; a++) {
+    for (let si = 0; si < 5; si++) {
+      if (S.checks[`a${a}-s${si}-c2`]) counts[si]++;
+    }
+  }
+  const colors = ['#ff1744', '#ffab00', '#38bdf8', '#00e676', '#d500f9'];
+  const padL = 78, padR = 54, rowH = 38, startY = 18;
+  const barMax = Math.max(60, w - padL - padR);
+
+  SUB_NAMES.forEach((name, i) => {
+    const y = startY + i * rowH;
+    const pct = Math.round((counts[i] / 150) * 100);
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(name, padL - 10, y + 16);
+
+    ctx.fillStyle = dk ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+    ctx.fillRect(padL, y + 4, barMax, 18);
+
+    ctx.fillStyle = colors[i];
+    ctx.fillRect(padL, y + 4, Math.max(pct > 0 ? 4 : 0, (pct / 100) * barMax), 18);
+
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`${pct}% (${counts[i]})`, padL + barMax + 6, y + 17);
+  });
+}
+
+function drawLine(id) {
+  const cv = document.getElementById(id);
+  if (!cv || !cv.clientWidth) return;
+  const r = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 220;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(r, r);
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+  const arr = [...S.mocks].sort((a, b) => new Date(a.d) - new Date(b.d));
+  const pad = 40, cw = w - pad * 2, ch = h - pad * 2;
+
+  ctx.strokeStyle = dk ? 'rgba(255,200,200,0.12)' : 'rgba(0,0,0,0.06)';
+  for (let i = 0; i <= 5; i++) {
+    const y = pad + ch - (ch / 5) * i;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + cw, y); ctx.stroke();
+    ctx.fillStyle = dk ? '#8c5a5a' : '#666';
+    ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(i * 20, pad - 6, y + 3);
+  }
+  if (!arr.length) {
+    ctx.fillStyle = dk ? '#8c5a5a' : '#999';
+    ctx.textAlign = 'center'; ctx.font = '13px sans-serif';
+    ctx.fillText('Log mocks in Battle Log to view trend', w / 2, h / 2);
+    return;
+  }
+  const data = arr.map(m => +m.p), labels = arr.map(m => m.d.slice(5)), sx = cw / (data.length - 1 || 1);
+  ctx.beginPath(); ctx.moveTo(pad, pad + ch);
+  data.forEach((v, i) => ctx.lineTo(pad + sx * i, pad + ch - (v / 100) * ch));
+  ctx.lineTo(pad + sx * (data.length - 1), pad + ch);
+  const g = ctx.createLinearGradient(0, pad, 0, pad + ch);
+  g.addColorStop(0, dk ? 'rgba(220,20,60,0.35)' : 'rgba(220,20,60,0.16)');
+  g.addColorStop(1, 'rgba(220,20,60,0)');
+  ctx.fillStyle = g; ctx.fill();
+
+  ctx.beginPath(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#dc143c';
+  data.forEach((v, i) => { const x = pad + sx * i, y = pad + ch - (v / 100) * ch; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.stroke();
+
+  data.forEach((v, i) => {
+    const x = pad + sx * i, y = pad + ch - (v / 100) * ch;
+    ctx.fillStyle = dk ? '#0a0000' : '#fff';
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#dc143c'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = '9px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(labels[i], x, pad + ch + 14);
+    ctx.fillStyle = v >= 90 ? '#00e676' : v >= 80 ? '#ffab00' : '#ff1744';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.fillText(v.toFixed(1), x, y - 10);
+  });
+}
+
+function drawBar(id) {
+  const cv = document.getElementById(id);
+  if (!cv || !cv.clientWidth) return;
+  const r = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = 220;
+  cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(r, r);
+  const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const pm = {};
+  S.mocks.forEach(m => { if (!pm[m.pl]) pm[m.pl] = { s: 0, c: 0 }; pm[m.pl].s += +m.p; pm[m.pl].c++; });
+  const pk = Object.keys(pm);
+  if (!pk.length) {
+    ctx.fillStyle = dk ? '#8c5a5a' : '#999';
+    ctx.textAlign = 'center'; ctx.font = '13px sans-serif';
+    ctx.fillText('No arena data yet', w / 2, h / 2);
+    return;
+  }
+  const data = pk.map(k => pm[k].s / pm[k].c);
+  const colors = ['#dc143c', '#ff1744', '#b71c1c', '#ff4444', '#ff6666'];
+  const sp = (w - 60) / pk.length, bw = Math.min(56, sp * 0.6);
+  data.forEach((v, i) => {
+    const bh = (h - 60) * (v / 100), x = 30 + sp * i + sp / 2 - bw / 2, y = h - 30 - bh;
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = dk ? '#ffcccc' : '#1a0000';
+    ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(pk[i], x + bw / 2, h - 12);
+    if (bh > 20) {
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(v.toFixed(1) + '%', x + bw / 2, y + 16);
+    }
+  });
+}
+
+/* ========== 10. COUNTDOWN & POMODORO ========== */
+function startCountdowns() {
+  const t1 = new Date('2027-09-15').getTime(), t2 = new Date('2028-01-15').getTime();
+  function setT(d, ids) {
+    if (d <= 0) return;
+    document.getElementById(ids[0]).textContent = String(Math.floor(d / 864e5)).padStart(3, '0');
+    document.getElementById(ids[1]).textContent = String(Math.floor((d % 864e5) / 36e5)).padStart(2, '0');
+    document.getElementById(ids[2]).textContent = String(Math.floor((d % 36e5) / 6e4)).padStart(2, '0');
+    document.getElementById(ids[3]).textContent = String(Math.floor((d % 6e4) / 1e3)).padStart(2, '0');
+  }
+  function tick() { const n = Date.now(); setT(t1 - n, ['t1d','t1h','t1m','t1s']); setT(t2 - n, ['t2d','t2h','t2m','t2s']); }
+  tick(); setInterval(tick, 1000);
+}
+let pomoSec = 52 * 60, pomoInit = 52 * 60, pomoInt = null;
+function updPomo() {
+  const m = Math.floor(pomoSec / 60), s = pomoSec % 60;
+  document.getElementById('pomoDisplay').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+/* ========== 11. INIT & EVENTS ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  load();
+  try {
+    const th = localStorage.getItem('sw_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', th);
+  } catch (e) {}
+
+  document.getElementById('mDate').value = todayStr();
+  populateJumpSelect();
+  populateTopicCycleFilter();
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const nxt = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nxt);
+    try { localStorage.setItem('sw_theme', nxt); } catch (e) {}
+    toast(nxt === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode');
+    setTimeout(drawCharts, 50);
+  });
+
+  document.querySelectorAll('#mainTabs .tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#mainTabs .tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      tab.classList.add('on');
+      const pid = tab.getAttribute('data-panel');
+      document.getElementById(pid).classList.add('on');
+      if (pid === 'd') setTimeout(drawCharts, 50);
+      if (pid === 'r') { renderSubjectPills(); renderSubjectTopics(); }
+    });
+  });
+
+  // Active Assignment Controls
+  document.getElementById('btnPrevA').addEventListener('click', () => { if (S.activeA > 1) { S.activeA--; save(); renderActiveAssignment(); } });
+  document.getElementById('btnNextA').addEventListener('click', () => { if (S.activeA < 150) { S.activeA++; save(); renderActiveAssignment(); } });
+  document.getElementById('jumpASelect').addEventListener('change', e => { S.activeA = Number(e.target.value) || 1; save(); renderActiveAssignment(); });
+  document.getElementById('btnNextPending').addEventListener('click', () => {
+    S.activeA = findNextPendingA();
+    save(); renderActiveAssignment();
+    toast(`Loaded Next Pending: A${S.activeA}`);
+  });
+  document.getElementById('btnDoneA').addEventListener('click', () => {
+    const allDone = isAssignmentDone(S.activeA);
+    for (let si = 0; si < 5; si++) {
+      const k = `a${S.activeA}-s${si}-c2`;
+      if (allDone) delete S.checks[k]; else S.checks[k] = true;
+    }
+    save(); updateHeaderKPI(); renderActiveAssignment(); renderSchedule();
+    if (document.getElementById('d').classList.contains('on')) drawCharts();
+    toast(allDone ? `A${S.activeA} unmarked` : `🔥 Assignment A${S.activeA} Conquered!`);
+  });
+
+  // Filters
+  ['fMonth','fPhase'].forEach(id => document.getElementById(id).addEventListener('change', renderSchedule));
+  document.getElementById('fSearch').addEventListener('input', renderSchedule);
+  ['tCycleFilter','tStatusFilter'].forEach(id => document.getElementById(id).addEventListener('change', renderSubjectTopics));
+  document.getElementById('tSearch').addEventListener('input', renderSubjectTopics);
+
+  // Mock Form
+  document.getElementById('mRk').addEventListener('input', calcP);
+  document.getElementById('mTt').addEventListener('input', calcP);
+  document.getElementById('btnAddPlat').addEventListener('click', () => {
+    const row = document.getElementById('newPlatRow');
+    row.style.display = row.style.display === 'flex' ? 'none' : 'flex';
+  });
+  document.getElementById('btnSavePlat').addEventListener('click', () => {
+    const v = document.getElementById('newPlatIn').value.trim();
+    if (v && !S.plats.includes(v)) {
+      S.plats.push(v); save(); renderPlats();
+      document.getElementById('mPlat').value = v;
+      document.getElementById('newPlatIn').value = '';
+      document.getElementById('newPlatRow').style.display = 'none';
+      toast('Arena added: ' + v);
+    }
+  });
+  document.getElementById('btnSaveMock').addEventListener('click', () => {
+    const d = document.getElementById('mDate').value;
+    const pl = document.getElementById('mPlat').value;
+    const ty = document.getElementById('mType').value;
+    const sc = document.getElementById('mSc').value || '-';
+    const r = +document.getElementById('mRk').value;
+    const t = +document.getElementById('mTt').value;
+    const nt = document.getElementById('mNt').value.trim();
+    if (!d || r <= 0 || t <= 0 || r > t) { toast('Enter valid Rank & Total!'); return; }
+    S.mocks.push({ id: Date.now(), d, pl, ty, sc, r, t, p: (((t - r) / t) * 100).toFixed(2), nt });
+    save(); renderMocks(); drawCharts(); toast('✅ Battle Saved!');
+    ['mSc','mRk','mTt','mNt'].forEach(id => document.getElementById(id).value = '');
+    calcP();
+  });
+
+  // Pomodoro
+  document.querySelectorAll('[data-pomo]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clearInterval(pomoInt); pomoInt = null;
+      document.querySelectorAll('[data-pomo]').forEach(b => b.classList.remove('btn-red'));
+      btn.classList.add('btn-red');
+      pomoInit = Number(btn.getAttribute('data-pomo')) * 60;
+      pomoSec = pomoInit; updPomo();
+    });
+  });
+  document.getElementById('pomoStart').addEventListener('click', () => {
+    if (pomoInt) return;
+    pomoInt = setInterval(() => {
+      if (pomoSec > 0) { pomoSec--; updPomo(); }
+      else { clearInterval(pomoInt); pomoInt = null; toast('🔥 Focus Block Complete!'); }
+    }, 1000);
+  });
+  document.getElementById('pomoPause').addEventListener('click', () => { clearInterval(pomoInt); pomoInt = null; });
+  document.getElementById('pomoReset').addEventListener('click', () => { clearInterval(pomoInt); pomoInt = null; pomoSec = pomoInit; updPomo(); });
+
+  // Backup / Restore / Reset / PWA Modals
+  document.getElementById('btnBackup').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+    a.download = `Operation_Swabhimaan_A1-A150_${todayStr()}.json`;
+    a.click();
+    toast('💾 Backup downloaded!');
+  });
+  document.getElementById('btnRestore').addEventListener('click', () => document.getElementById('impFile').click());
+  document.getElementById('impFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const d = JSON.parse(rd.result);
+        S = Object.assign(freshState(), d);
+        save();
+        updateHeaderKPI(); renderActiveAssignment(); renderSchedule(); renderSubjectPills(); renderSubjectTopics(); renderMocks(); drawCharts();
+        toast('✅ Restored!');
+      } catch (err) { toast('Invalid JSON'); }
+    };
+    rd.readAsText(f); e.target.value = '';
+  });
+
+  const pwaM = document.getElementById('pwaModal');
+  document.getElementById('btnPwaInfo').addEventListener('click', () => pwaM.classList.add('open'));
+  document.getElementById('closePwaModal').addEventListener('click', () => pwaM.classList.remove('open'));
+
+  const rstM = document.getElementById('resetModal');
+  document.getElementById('btnResetAsk').addEventListener('click', () => rstM.classList.add('open'));
+  document.getElementById('cancelResetBtn').addEventListener('click', () => rstM.classList.remove('open'));
+  document.getElementById('confirmResetBtn').addEventListener('click', () => {
+    S = freshState(); save(); rstM.classList.remove('open');
+    updateHeaderKPI(); renderActiveAssignment(); renderSchedule(); renderSubjectPills(); renderSubjectTopics(); renderMocks(); drawCharts();
+    toast('Reset done');
+  });
+
+  document.getElementById('btnDoInstall').addEventListener('click', () => {
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { deferredPrompt = null; document.getElementById('installBar').classList.remove('show'); }); }
+  });
+  document.getElementById('btnDismissInstall').addEventListener('click', () => document.getElementById('installBar').classList.remove('show'));
+
+  window.addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(drawCharts, 100); });
+
+  updateHeaderKPI();
+  renderActiveAssignment();
+  renderSchedule();
+  renderSubjectPills();
+  renderSubjectTopics();
+  renderMocks();
+  startCountdowns();
+  updPomo();
+});
+</script>
+</body>
+</html>
